@@ -39,6 +39,10 @@ Configure the plugin in **Administration -> Plugins -> OpenProject Mind Map**:
 - Relation types (comma-separated list of relation keys)
 - Default layout preset
 - Page size (maximum number of nodes to load; 0 for no limit)
+
+## References
+- Notes from the OpenProject proto plugin: `docs/openproject-proto_plugin-notes.md`
+- Docker setup guide: `docs/setup-docker.md`
 - Relation type values come from OpenProject's relation API.
 
 ## License
