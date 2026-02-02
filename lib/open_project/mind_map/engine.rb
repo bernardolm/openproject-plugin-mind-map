@@ -10,6 +10,9 @@ module OpenProject
                description: "Visual mind map for managing work package relations.",
                version: OpenProject::MindMap::VERSION,
                requires_openproject: ">= 17.0.1" do
+        settings default: OpenProject::MindMap::Settings::DEFAULTS,
+                 partial: "openproject_mind_map/mind_map_settings"
+
         project_module :mind_map do
           permission :view_mind_map, { mind_maps: :show }
         end

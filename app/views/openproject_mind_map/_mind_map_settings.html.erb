@@ -1,0 +1,41 @@
+<fieldset class="form--fieldset">
+  <legend>Mind Map</legend>
+
+  <div class="form--field">
+    <%= label_tag "settings_relation_types", t("openproject_mind_map.settings.relation_types_label") %>
+    <%= text_area_tag "settings[relation_types]",
+                      @settings["relation_types"],
+                      id: "settings_relation_types",
+                      rows: 4,
+                      class: "form--text-area" %>
+    <div class="form--field-instructions">
+      <%= t("openproject_mind_map.settings.relation_types_hint") %>
+    </div>
+  </div>
+
+  <div class="form--field">
+    <%= label_tag "settings_default_layout", t("openproject_mind_map.settings.default_layout_label") %>
+    <%= select_tag "settings[default_layout]",
+                   options_for_select([
+                     [t("openproject_mind_map.layout_mind_map"), "mind_map"],
+                     [t("openproject_mind_map.layout_radial"), "radial"],
+                     [t("openproject_mind_map.layout_hier_lr"), "hier_lr"],
+                     [t("openproject_mind_map.layout_hier_ud"), "hier_ud"],
+                     [t("openproject_mind_map.layout_free"), "free"]
+                   ], @settings["default_layout"]),
+                   id: "settings_default_layout",
+                   class: "form--select" %>
+  </div>
+
+  <div class="form--field">
+    <%= label_tag "settings_page_size", t("openproject_mind_map.settings.page_size_label") %>
+    <%= number_field_tag "settings[page_size]",
+                         @settings["page_size"],
+                         id: "settings_page_size",
+                         min: 0,
+                         class: "form--text-field" %>
+    <div class="form--field-instructions">
+      <%= t("openproject_mind_map.settings.page_size_hint") %>
+    </div>
+  </div>
+</fieldset>

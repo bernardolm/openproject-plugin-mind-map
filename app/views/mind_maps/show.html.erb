@@ -8,7 +8,20 @@
   <%= javascript_include_tag "openproject_mind_map/mind_map.js" %>
 <% end %>
 
-<div class="mind-map-page" data-mind-map="true" data-project-id="<%= @project_id %>" data-api-base="/api/v3">
+<div class="mind-map-page"
+     data-mind-map="true"
+     data-project-id="<%= @project_id %>"
+     data-api-base="/api/v3"
+     data-json-url="<%= mind_map_path(project_id: @project_id, format: :json) %>"
+     data-relation-types="<%= @relation_types.to_json %>"
+     data-default-layout="<%= @default_layout %>"
+     data-layout-labels="<%= {
+       mind_map: t("openproject_mind_map.layout_mind_map"),
+       radial: t("openproject_mind_map.layout_radial"),
+       hier_lr: t("openproject_mind_map.layout_hier_lr"),
+       hier_ud: t("openproject_mind_map.layout_hier_ud"),
+       free: t("openproject_mind_map.layout_free")
+     }.to_json %>">
   <h2><%= t("openproject_mind_map.title") %></h2>
 
   <div class="mind-map-toolbar">
@@ -16,6 +29,9 @@
 
     <label class="mind-map-label" for="mm-relation-type"><%= t("openproject_mind_map.relation_type") %></label>
     <select id="mm-relation-type" class="mind-map-select"></select>
+
+    <label class="mind-map-label" for="mm-layout"><%= t("openproject_mind_map.layout_preset") %></label>
+    <select id="mm-layout" class="mind-map-select"></select>
 
     <button class="button" id="mm-update-type"><%= t("openproject_mind_map.update_edge") %></button>
     <button class="button -danger" id="mm-delete-edge"><%= t("openproject_mind_map.delete_edge") %></button>

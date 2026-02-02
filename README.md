@@ -7,6 +7,7 @@ Visualize and manage work package relations using a mind map inside OpenProject.
 - Drag from one task to another to create a relation
 - Drag again with the same relation type to delete the relation
 - Drag a relation type chip onto a selected relation to change its type
+- Relation-type colors/icons and layout presets for a mind map feel
 
 ## Requirements
 - OpenProject 17.0.1 or newer (self-hosted)
@@ -30,7 +31,14 @@ bundle install
 - Project settings -> Modules -> Mind Map
 
 ## Notes
-- The plugin uses the OpenProject REST API from the browser. Users need permissions to view work packages and manage relations.
+- The plugin loads graph data from a backend JSON endpoint at `/projects/:project_id/mind_map.json`.
+- Relation mutations still use the OpenProject REST API from the browser. Users need permissions to view work packages and manage relations.
+
+## Settings
+Configure the plugin in **Administration -> Plugins -> OpenProject Mind Map**:
+- Relation types (comma-separated list of relation keys)
+- Default layout preset
+- Page size (maximum number of nodes to load; 0 for no limit)
 - Relation type values come from OpenProject's relation API.
 
 ## License
