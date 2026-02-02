@@ -1,0 +1,1 @@
+# openproject-plugin-mind-map
