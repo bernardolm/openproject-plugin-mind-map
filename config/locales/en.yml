@@ -1,0 +1,16 @@
+en:
+  openproject_mind_map:
+    menu_title: "Mind Map"
+    title: "Mind Map"
+    create_edge: "Create relation (drag)"
+    update_edge: "Update selected"
+    delete_edge: "Delete selected"
+    relation_type: "Relation type"
+    drag_hint: "Drag from a task to another to create or update a relation. Drag a type chip onto a selected relation to change its type."
+    drag_delete: "Drag this onto a selected relation to delete"
+    loading: "Loading mind map..."
+    load_error: "Unable to load mind map data."
+    no_selection: "Select a relation first."
+    updated: "Relation updated."
+    deleted: "Relation deleted."
+    created: "Relation created."
